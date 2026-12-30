@@ -1,6 +1,6 @@
 # Joya no Kane
 
-A Japanese temple bell in 491 bytes of HTML.
+A Japanese temple bell in 494 bytes of HTML.
 
 On New Year's Eve, temples in Japan ring a bell 108 times. Click at 11 p.m., and the 108th ring comes just after midnight.
 
