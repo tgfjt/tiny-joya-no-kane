@@ -6,7 +6,7 @@
 <meta name="description" content="録音を使わずに鐘の音を計算で作り、108回鳴らす508バイトのHTMLファイルの仕組み。">
 <meta property="og:title" content="508バイトの除夜の鐘について">
 <meta property="og:description" content="録音を使わずに鐘の音を計算で作り、108回鳴らすHTMLファイルの仕組み。">
-<meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/108/kane.png">
+<meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/kane.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 body{background:#001;color:#bcc;font:16px/1.9 system-ui,sans-serif;margin:0}
@@ -61,6 +61,7 @@ li{margin:.35rem 0}
 <li>鐘の形にするための改行と空白が21バイトです。</li>
 <li>コードを表示するタグと、色や配置の指定が240バイトです。</li>
 </ul>
+<p>508バイトなのは、鐘だけが入った<code>bell.html</code>です。トップのページは、それをそのまま表示しています。別のページにしたのは、Xの投稿の中で鳴らすためのタグを足しても、鐘が大きくならないようにするためです。</p>
 <p>見た目を気にしなければ、もっと小さくできます。「108」と書かれたボタンだけの版は256バイトでした。ただ、鳴っているコードが見えるほうが面白いので、大きいほうを選びました。</p>
 
 <h2>確かめたことと、まだ確かめていないこと</h2>
@@ -72,6 +73,6 @@ li{margin:.35rem 0}
 
 <h2>手本にした資料</h2>
 <p>鐘の周波数と消える速さは、京都の永観堂が公開していた梵鐘の音の分析（<code>eikando.or.jp/Bonsho.pdf</code>）から取りました。三井寺の鐘の値も、この資料に載っています。2026年12月30日の時点で、この資料は元の場所から開けなくなっています。</p>
-<p>コードの全文は、<a href="https://github.com/tgfjt/tiny-joya-no-kane/blob/main/index.html">GitHubの index.html</a> にあります。</p>
+<p>コードの全文は、<a href="https://github.com/tgfjt/tiny-joya-no-kane/blob/main/bell.html">GitHubの bell.html</a> にあります。<a href="bell.html">bell.html だけを開いて</a>鳴らすこともできます。</p>
 </main>
 </html>
