@@ -1,0 +1,14 @@
+<body bgcolor=#001 style=height:95vh;align-content:center><center><pre><b><script style="zoom:2;padding:3px;display:table;line-height:1;letter-spacing:-.1em;color:#0000;background:linear-gradient(20deg,#9ba 9%,#465,#576,#8a9)text">onclick
+=_=>{
+with(new
+AudioContext)with(
+createBufferSource()
+) ( loop = buffer =
+createBuffer(1,27e4,
+8e3)).getChannelData
+(0).map((_,i,a,M=Math
+)=>[,2.7,2.71,1.2,5,6,
+4,9].map((f,j)=>a[i]+=M
+.sin(f*i/14)/f**(i/13e3
+)/j/2)),start(0,0,3645),
+connect ( destination ) }</script>
