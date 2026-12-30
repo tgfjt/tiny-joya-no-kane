@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>除夜の鐘</title>
+<meta name="description" content="押すと、お寺の鐘が108回鳴ります。鐘の音を計算しているのは、508バイトのHTMLファイルです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tgfjt.github.io/tiny-joya-no-kane/108/">
+<meta property="og:title" content="除夜の鐘">
+<meta property="og:description" content="押すと、お寺の鐘が108回鳴ります。鐘の音を計算しているのは、508バイトのHTMLファイルです。">
+<meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/108/kane.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="除夜の鐘">
+<meta name="twitter:description" content="押すと、お寺の鐘が108回鳴ります。鐘の音を計算しているのは、508バイトのHTMLファイルです。">
+<meta name="twitter:image" content="https://tgfjt.github.io/tiny-joya-no-kane/108/kane.png">
+<meta name="twitter:image:alt" content="JavaScriptのコードを鐘の形に並べた、緑色のお寺の鐘">
+<meta name="twitter:player" content="https://tgfjt.github.io/tiny-joya-no-kane/108/">
+<meta name="twitter:player:width" content="480">
+<meta name="twitter:player:height" content="480">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#001}
+iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+</style>
+<iframe src="../" title="除夜の鐘。押すと108回鳴ります" allow="autoplay"></iframe>
+<script>
+// 鐘の大きさは決まっているので、狭い枠でも収まるように全体を縮める
+const bell=document.querySelector('iframe')
+const fit=()=>{
+  const s=Math.min(1.3,innerWidth/380,innerHeight/420)
+  bell.style.width=innerWidth/s+'px'
+  bell.style.height=innerHeight/s+'px'
+  bell.style.transform=`scale(${s})`
+}
+fit()
+onresize=fit
+</script>
+</html>

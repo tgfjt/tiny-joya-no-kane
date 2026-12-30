@@ -2,8 +2,12 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>496バイトの除夜の鐘について</title>
-<meta name="description" content="録音を使わずに鐘の音を計算で作り、108回鳴らす496バイトのHTMLファイルの仕組み。">
+<title>508バイトの除夜の鐘について</title>
+<meta name="description" content="録音を使わずに鐘の音を計算で作り、108回鳴らす508バイトのHTMLファイルの仕組み。">
+<meta property="og:title" content="508バイトの除夜の鐘について">
+<meta property="og:description" content="録音を使わずに鐘の音を計算で作り、108回鳴らすHTMLファイルの仕組み。">
+<meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/108/kane.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{background:#001;color:#bcc;font:16px/1.9 system-ui,sans-serif;margin:0}
 main{max-width:42rem;margin:auto;padding:3rem 1.25rem 5rem}
@@ -18,8 +22,8 @@ li{margin:.35rem 0}
 .go{font-size:1.1rem}
 </style>
 <main>
-<h1>496バイトの除夜の鐘</h1>
-<p>1つのHTMLファイルが、お寺の鐘を108回鳴らします。大きさは496バイトです。録音は入っていません。鐘を押すと、ブラウザがその場で音の波形を計算します。</p>
+<h1>508バイトの除夜の鐘</h1>
+<p>1つのHTMLファイルが、お寺の鐘を108回鳴らします。大きさは508バイトです。録音は入っていません。鐘を押すと、ブラウザがその場で音の波形を計算します。</p>
 <p class="go"><a href="./">鐘を鳴らしに行く</a></p>
 
 <h2>23時に押すと、108回目が年明けに鳴る</h2>
@@ -51,11 +55,11 @@ li{margin:.35rem 0}
 
 <h2>見えている文字が、鳴っているコード</h2>
 <p>画面の文字は、鐘の絵として別に書いたものではありません。ブラウザがふだん隠している<code>&lt;script&gt;</code>の中身を、CSSで表示しています。改行の位置を選んで、お寺の鐘の形にしました。</p>
-<p>496バイトの内訳は次のとおりです。</p>
+<p>508バイトの内訳は次のとおりです。</p>
 <ul>
 <li>音を鳴らすコードが247バイトです。</li>
 <li>鐘の形にするための改行と空白が21バイトです。</li>
-<li>コードを表示するタグと、色や配置の指定が228バイトです。</li>
+<li>コードを表示するタグと、色や配置の指定が240バイトです。</li>
 </ul>
 <p>見た目を気にしなければ、もっと小さくできます。「108」と書かれたボタンだけの版は256バイトでした。ただ、鳴っているコードが見えるほうが面白いので、大きいほうを選びました。</p>
 
