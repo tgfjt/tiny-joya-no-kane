@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <meta charset="utf-8">
-<title>除夜の鐘</title>
-<meta name="description" content="508バイトのHTMLで作った除夜の鐘です。押すと、お寺の鐘が108回鳴ります。">
+<title>Joya no Kane</title>
+<meta name="description" content="A Japanese temple bell in 491 bytes of HTML.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tgfjt.github.io/tiny-joya-no-kane/">
-<meta property="og:title" content="除夜の鐘">
-<meta property="og:description" content="508バイトのHTMLで作った除夜の鐘です。押すと、お寺の鐘が108回鳴ります。">
+<meta property="og:title" content="Joya no Kane">
+<meta property="og:description" content="A Japanese temple bell in 491 bytes of HTML.">
 <meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/kane.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="player">
-<meta name="twitter:title" content="除夜の鐘">
-<meta name="twitter:description" content="508バイトのHTMLで作った除夜の鐘です。押すと、お寺の鐘が108回鳴ります。">
+<meta name="twitter:title" content="Joya no Kane">
+<meta name="twitter:description" content="A Japanese temple bell in 491 bytes of HTML.">
 <meta name="twitter:image" content="https://tgfjt.github.io/tiny-joya-no-kane/kane.png">
-<meta name="twitter:image:alt" content="JavaScriptのコードを鐘の形に並べた、緑色のお寺の鐘">
+<meta name="twitter:image:alt" content="JavaScript code in the shape of a green temple bell">
 <meta name="twitter:player" content="https://tgfjt.github.io/tiny-joya-no-kane/">
 <meta name="twitter:player:width" content="480">
 <meta name="twitter:player:height" content="480">
@@ -22,9 +22,9 @@
 html,body{height:100%;margin:0;overflow:hidden;background:#001}
 iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
 </style>
-<iframe src="bell.html" title="除夜の鐘。押すと108回鳴ります" allow="autoplay"></iframe>
+<iframe src="bell.html" title="Joya no Kane" allow="autoplay"></iframe>
 <script>
-// bell.html の鐘は大きさが決まっているので、投稿の枠のように狭いときは全体を縮める
+// The bell has a fixed size, so shrink it to fit small frames such as an X post
 const bell=document.querySelector('iframe')
 const fit=()=>{
   const s=Math.min(1,innerWidth/380,innerHeight/420)
