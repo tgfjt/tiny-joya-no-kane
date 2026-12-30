@@ -1,79 +1,33 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>508バイトの除夜の鐘について</title>
-<meta name="description" content="508バイトのHTMLで、お寺の鐘の音を作る仕組みの説明。">
-<meta property="og:title" content="508バイトの除夜の鐘について">
-<meta property="og:description" content="508バイトのHTMLで、お寺の鐘の音を作る仕組みの説明。">
+<title>Joya no Kane</title>
+<meta name="description" content="A Japanese temple bell in 508 bytes of HTML.">
+<meta property="og:title" content="Joya no Kane">
+<meta property="og:description" content="A Japanese temple bell in 508 bytes of HTML.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tgfjt.github.io/tiny-joya-no-kane/about.html">
 <meta property="og:image" content="https://tgfjt.github.io/tiny-joya-no-kane/kane.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-body{background:#001;color:#bcc;font:16px/1.9 system-ui,sans-serif;margin:0}
-main{max-width:42rem;margin:auto;padding:3rem 1.25rem 5rem}
-h1{font-size:1.6rem;line-height:1.4;color:#dee;margin:0 0 1rem}
-h2{font-size:1.15rem;line-height:1.5;color:#9ba;margin:3rem 0 .5rem}
-a{color:#9db}
-code{font:.92em/1.6 ui-monospace,monospace;color:#9ba;overflow-wrap:anywhere}
-pre{overflow-x:auto;border-left:2px solid #465;padding-left:1rem;margin:1.25rem 0}
-pre code{overflow-wrap:normal}
-ul{padding-left:1.25rem}
-li{margin:.35rem 0}
-.go{font-size:1.1rem}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;background:#001;color:#c9d6d0;font:18px/1.7 system-ui,sans-serif}
+main{box-sizing:border-box;width:100%;max-width:34em;margin:auto;padding:48px 24px}
+h1{margin:0 0 .6em;color:#fff;font-size:32px;line-height:1.3}
+p{margin:0 0 1.1em;text-wrap:pretty}
+p:last-child{margin:2em 0 0}
+a{color:#8ec5a8;text-underline-offset:4px}
+a:focus-visible{outline:2px solid #8ec5a8;outline-offset:4px}
 </style>
+</head>
+<body>
 <main>
-<h1>508バイトの除夜の鐘</h1>
-<p>押すと、お寺の鐘が108回鳴るページです。鐘の音は、押したときにブラウザが計算して作ります。</p>
-<p class="go"><a href="./">鐘のページを開く</a></p>
-
-<h2>23時に押すと、108回目が年明けに鳴る</h2>
-<p>除夜の鐘を、年内に107回、年が明けてから1回つくお寺があります。大晦日の23時ちょうどに押すと、このページの鐘も同じ分かれ方になります。鐘の間隔は33.75秒で、107回目が23時59分37秒、108回目が0時0分11秒です。</p>
-<p>押してから鳴るまでに、少し時間がかかります。続けて押すと、鐘が二重に鳴ります。途中で止めるときは、ページを閉じてください。</p>
-
-<h2>高さの違う7つの音を重ねる</h2>
-<p>鐘の音を作っているのは、コードの次の部分です。</p>
-<pre><code>[,2.7,2.71,1.2,5,6,4,9].map((f,j)=>
-  a[i]+=M.sin(f*i/14)/f**(i/13e3)/j/2)</code></pre>
-<p>1行目に並んだ7つの数字が、重ねる音の高さです。約91を掛けると、周波数（Hz）になります。手本にしたのは、滋賀県の三井寺の鐘です。</p>
-<ul>
-<li><code>1.2</code>：109Hz（三井寺の鐘は109Hz）。最後まで残る低い音です。</li>
-<li><code>2.7</code>：246Hz（三井寺の鐘は253Hz）。最も大きく鳴る音です。</li>
-<li><code>2.71</code>：246Hz。<code>2.7</code>よりわずかに高く、音を揺らすために入れました。</li>
-<li><code>4</code>：364Hz（三井寺の鐘は349Hz）</li>
-<li><code>5</code>：455Hz（三井寺の鐘は464Hz）</li>
-<li><code>6</code>：546Hz（三井寺の鐘は566Hz）</li>
-<li><code>9</code>：819Hz。鳴り始めを硬く響かせるために、手本とは関係なく足しました。</li>
-</ul>
-
-<h2>わずかに高さの違う2つの音で、余韻を揺らす</h2>
-<p><code>2.7</code>と<code>2.71</code>の音は、周波数が0.9Hz違います。この2つを同時に鳴らすと、「ウォンウォン」と1.1秒ごとに音が大きくなります。三井寺の鐘の揺れは、0.95秒ごとです。</p>
-
-<h2>高い音から先に消す</h2>
-<p>お寺の鐘は、高い音から先に消えていき、低い音が長く残ります。このコードでは、<code>f**(i/13e3)</code>で割ることで、7つの音の消える速さをまとめて決めています。<code>f</code>は音の高さ、<code>i</code>は鳴り始めてからの時間です。1秒たつと、109Hzの音は89%の大きさで残り、819Hzの音は26%まで小さくなります。</p>
-<p>この式は、京都の永観堂の鐘で測られた、音の消え方に合わせました。三井寺の鐘では、消え方の測定値が見つからなかったためです。余韻は、大きな鐘に聞こえるように、推測で1.3倍に延ばしました。</p>
-
-<h2>コードを鐘の形に並べて、画面に出す</h2>
-<p>鐘の絵に見える文字は、鐘を鳴らしているコードです。ブラウザがふだんは表示しない<code>&lt;script&gt;</code>の中身を、CSSで見えるようにしました。</p>
-<p>508バイトの内訳は次のとおりです。</p>
-<ul>
-<li>鐘を鳴らすコード：247バイト</li>
-<li>鐘の形に並べるための改行と空白：21バイト</li>
-<li>コードを画面に出すタグと、色や配置の指定：240バイト</li>
-</ul>
-<p>「108」と書いたボタンを置くだけなら、256バイトで作れました。コードが見えるほうが面白いので、508バイトのほうを公開しています。</p>
-<p>508バイトのファイルは<a href="bell.html">bell.html</a>です。<a href="./">鐘のページ</a>は、bell.htmlに、Xの投稿の中で鳴らすためのタグを組み合わせています。</p>
-
-<h2>まだ確かめていないこと</h2>
-<ul>
-<li>スマートフォンの実機とSafariで、108回鳴り終わるか。パソコンのChromiumでは、1時間分の音を計算して、108回で止まることを確かめました。</li>
-<li>Xの投稿の中で鳴るか。</li>
-<li>世界最小かどうか。GitHubとWebを検索したときは、508バイトより小さい除夜の鐘は見つかりませんでした。</li>
-</ul>
-
-<h2>資料とコード</h2>
-<ul>
-<li>三井寺と永観堂の鐘の数値は、永観堂が公開していた「<code>eikando.or.jp/Bonsho.pdf</code>」から取りました。2026年12月30日には、開けなくなっていました。</li>
-<li>コードの全文は、<a href="https://github.com/tgfjt/tiny-joya-no-kane/blob/main/bell.html">GitHubの bell.html</a> にあります。</li>
-</ul>
+<h1>Joya no Kane</h1>
+<p>A Japanese temple bell in 508 bytes of HTML.</p>
+<p>On New Year's Eve, temples in Japan ring a bell 108 times. Click at 11 p.m., and the 108th ring comes just after midnight.</p>
+<p>There is no audio file. The code on the screen makes the sound.</p>
+<p><a href="https://tgfjt.github.io/tiny-joya-no-kane/">Ring the bell</a> · <a href="https://github.com/tgfjt/tiny-joya-no-kane">Source</a></p>
 </main>
+</body>
 </html>
